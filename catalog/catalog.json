@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.29-1",
+  "version": "2026.11.30-1",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -794,7 +794,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-28"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "sbi_cashback",
@@ -843,7 +843,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "hdfc_millennia",
@@ -864,7 +864,7 @@
         "millennia"
       ],
       "verified": true,
-      "checkedOn": "2026-11-29",
+      "checkedOn": "2026-11-30",
       "caps": [
         {
           "id": "mil_partner",
@@ -1033,7 +1033,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "flipkart_axis",
@@ -1085,7 +1085,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "axis_ace",
@@ -1133,7 +1133,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "hsbc_live_plus",
@@ -1183,7 +1183,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "sbi_simplyclick",
@@ -1249,7 +1249,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "hdfc_regalia_gold",
@@ -1324,7 +1324,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "amex_mrcc",
@@ -1353,7 +1353,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-11-29"
+      "checkedOn": "2026-11-30"
     },
     {
       "id": "hdfc_millennia_diners",
@@ -1376,7 +1376,7 @@
         "millennia diners"
       ],
       "verified": true,
-      "checkedOn": "2026-11-29",
+      "checkedOn": "2026-11-30",
       "caps": [
         {
           "id": "mil_partner_d",
@@ -1439,7 +1439,7 @@
         "ornge"
       ],
       "verified": true,
-      "checkedOn": "2026-11-29",
+      "checkedOn": "2026-11-30",
       "caps": [
         {
           "id": "orn_swiggy",
@@ -1545,7 +1545,7 @@
         "mega saver"
       ],
       "verified": true,
-      "checkedOn": "2026-11-29",
+      "checkedOn": "2026-11-30",
       "caps": [
         {
           "id": "upi_3",
@@ -1654,7 +1654,7 @@
         "platinum chip"
       ],
       "verified": true,
-      "checkedOn": "2026-11-29",
+      "checkedOn": "2026-11-30",
       "rules": [
         {
           "id": "plat_util",
@@ -1695,7 +1695,7 @@
         "sapphiro"
       ],
       "verified": true,
-      "checkedOn": "2026-11-29",
+      "checkedOn": "2026-11-30",
       "rules": [
         {
           "id": "sap_intl",
@@ -1756,44 +1756,6 @@
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/bookmyshow-saturday/",
       "quote": "10% off on live events, up to ₹1000/month on all HSBC Credit Cards on all day of the week",
-      "checkedOn": "2026-11-22"
-    },
-    {
-      "id": "tata_cliq_icici_f233bfba",
-      "title": "10% Off on Weekend Shopping",
-      "merchants": [
-        "tata_cliq"
-      ],
-      "issuers": [
-        "ICICI"
-      ],
-      "percent": 10,
-      "paymentModes": [
-        "FULL"
-      ],
-      "validFrom": "2026-11-22",
-      "validTo": "2026-11-29",
-      "source": "https://www.icici.bank.in/offers",
-      "quote": "10% Off on Weekend Shopping",
-      "checkedOn": "2026-11-22"
-    },
-    {
-      "id": "ixigo_icici_fd1396a0",
-      "title": "Get 12% Discount on Flights",
-      "merchants": [
-        "ixigo"
-      ],
-      "issuers": [
-        "ICICI"
-      ],
-      "percent": 12,
-      "paymentModes": [
-        "FULL"
-      ],
-      "validFrom": "2026-11-22",
-      "validTo": "2026-11-29",
-      "source": "https://www.icici.bank.in/offers",
-      "quote": "Get 12% Discount on Flights",
       "checkedOn": "2026-11-22"
     },
     {
@@ -2125,22 +2087,6 @@
       "validTo": "2026-11-30",
       "source": "https://www.hdfc.bank.in/ps/offers/reliance-digital",
       "quote": "Get Flat Rs. 5,000 Discount on Apple Iphone 17 Pro & 17 Pro Max at Reliance Digital with EASYEMI on HDFC Bank Debit/Credit Cards",
-      "checkedOn": "2026-11-23"
-    },
-    {
-      "id": "ajio_hdfc_7bc78c91",
-      "title": "1.5% Cashback on e-voucher purchase",
-      "merchants": [
-        "ajio"
-      ],
-      "cards": [
-        "tata_neu_infinity_hdfc"
-      ],
-      "percent": 1.5,
-      "validFrom": "2026-11-23",
-      "validTo": "2027-06-30",
-      "source": "https://www.hdfc.bank.in/ps/offers/ajio",
-      "quote": "1.5% Cashback on e-voucher purchase",
       "checkedOn": "2026-11-23"
     },
     {
