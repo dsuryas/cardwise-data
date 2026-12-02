@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.01-1",
+  "version": "2026.12.03-1",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -843,7 +843,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "hdfc_millennia",
@@ -864,7 +864,7 @@
         "millennia"
       ],
       "verified": true,
-      "checkedOn": "2026-12-01",
+      "checkedOn": "2026-12-03",
       "caps": [
         {
           "id": "mil_partner",
@@ -1033,7 +1033,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "flipkart_axis",
@@ -1085,7 +1085,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "axis_ace",
@@ -1133,7 +1133,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "hsbc_live_plus",
@@ -1183,7 +1183,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "sbi_simplyclick",
@@ -1249,7 +1249,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "hdfc_regalia_gold",
@@ -1324,7 +1324,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "amex_mrcc",
@@ -1353,7 +1353,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-01"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "hdfc_millennia_diners",
@@ -1376,7 +1376,7 @@
         "millennia diners"
       ],
       "verified": true,
-      "checkedOn": "2026-12-01",
+      "checkedOn": "2026-12-03",
       "caps": [
         {
           "id": "mil_partner_d",
@@ -1439,7 +1439,7 @@
         "ornge"
       ],
       "verified": true,
-      "checkedOn": "2026-12-01",
+      "checkedOn": "2026-12-03",
       "caps": [
         {
           "id": "orn_swiggy",
@@ -1545,7 +1545,7 @@
         "mega saver"
       ],
       "verified": true,
-      "checkedOn": "2026-12-01",
+      "checkedOn": "2026-12-03",
       "caps": [
         {
           "id": "upi_3",
@@ -1654,7 +1654,7 @@
         "platinum chip"
       ],
       "verified": true,
-      "checkedOn": "2026-12-01",
+      "checkedOn": "2026-12-03",
       "rules": [
         {
           "id": "plat_util",
@@ -1695,7 +1695,7 @@
         "sapphiro"
       ],
       "verified": true,
-      "checkedOn": "2026-12-01",
+      "checkedOn": "2026-12-03",
       "rules": [
         {
           "id": "sap_intl",
@@ -1731,7 +1731,7 @@
   "offers": [
     {
       "id": "bookmyshow_hsbc_72e1abf7",
-      "title": "10% off on live events",
+      "title": "10% off on live events, up to ₹1000/month on all HSBC Credit Cards on all day of the week",
       "merchants": [
         "bookmyshow"
       ],
@@ -1740,9 +1740,6 @@
       ],
       "percent": 10,
       "maxBenefit": 1000,
-      "paymentModes": [
-        "FULL"
-      ],
       "days": [
         "MONDAY",
         "TUESDAY",
@@ -1756,7 +1753,7 @@
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/bookmyshow-saturday/",
       "quote": "10% off on live events, up to ₹1000/month on all HSBC Credit Cards on all day of the week",
-      "checkedOn": "2026-11-22"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "nykaa_hsbc_b23c7428",
@@ -1769,11 +1766,11 @@
       ],
       "percent": 10,
       "maxBenefit": 1000,
-      "validFrom": "2026-11-22",
+      "validFrom": "2026-12-03",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Enjoy 10% off up to INR 1,000 on Nykaa Beauty and Nykaa Fashion.",
-      "checkedOn": "2026-11-22"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "zomato_hsbc_0ec47d66",
@@ -1785,11 +1782,11 @@
         "HSBC"
       ],
       "percent": 10,
-      "validFrom": "2026-11-22",
+      "validFrom": "2026-12-03",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Save 10% on dining, activities and shopping. Plus, enjoy buy-one-get-one cinema tickets for less and enjoy movies on the big screen for less.",
-      "checkedOn": "2026-11-22"
+      "checkedOn": "2026-12-03"
     },
     {
       "id": "blinkit_hdfc_a511568e",
@@ -2520,6 +2517,93 @@
       "source": "https://www.hdfc.bank.in/ps/offers/vijay-sales",
       "quote": "1.5% Cashback on e-voucher purchase",
       "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "tata_cliq_hsbc_5ec7da23",
+      "title": "Tata CliQ Luxury",
+      "merchants": [
+        "tata_cliq"
+      ],
+      "issuers": [
+        "HSBC"
+      ],
+      "percent": 20,
+      "maxBenefit": 15000,
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-31",
+      "source": "https://www.hsbc.co.in/credit-cards/offers/",
+      "quote": "Enjoy 20% off up to INR 15,000",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "vijay_sales_hsbc_69f9470d",
+      "title": "Vijay Sales",
+      "merchants": [
+        "vijay_sales"
+      ],
+      "issuers": [
+        "HSBC"
+      ],
+      "percent": 20,
+      "maxBenefit": 10000,
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-31",
+      "source": "https://www.hsbc.co.in/credit-cards/offers/",
+      "quote": "Enjoy 20% off up to INR 10,000",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "nykaa_hsbc_41f0efd0",
+      "title": "Nykaa Beauty",
+      "merchants": [
+        "nykaa"
+      ],
+      "issuers": [
+        "HSBC"
+      ],
+      "percent": 20,
+      "maxBenefit": 2000,
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-31",
+      "source": "https://www.hsbc.co.in/credit-cards/offers/",
+      "quote": "Enjoy 20% off up to INR 2,000",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "amazon_hsbc_66a15995",
+      "title": "Amazon",
+      "merchants": [
+        "amazon"
+      ],
+      "issuers": [
+        "HSBC"
+      ],
+      "percent": 20,
+      "maxBenefit": 3000,
+      "minTxn": 10000,
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-31",
+      "source": "https://www.hsbc.co.in/credit-cards/offers/",
+      "quote": "Enjoy 20% off, up to INR3,000, when you spend INR10,000 or more.",
+      "checkedOn": "2026-12-03"
+    },
+    {
+      "id": "myntra_hsbc_522ce026",
+      "title": "Myntra",
+      "merchants": [
+        "myntra"
+      ],
+      "issuers": [
+        "HSBC"
+      ],
+      "percent": 20,
+      "maxBenefit": 2500,
+      "minTxn": 10000,
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-31",
+      "source": "https://www.hsbc.co.in/credit-cards/offers/",
+      "quote": "Enjoy 20% off, up to INR2,500, when you spend INR10,000 or more.",
+      "checkedOn": "2026-12-03"
     }
   ],
   "fees": [
