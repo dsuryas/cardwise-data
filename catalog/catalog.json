@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.03-1",
+  "version": "2026.12.03-2",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -783,8 +783,8 @@
             "bookmyshow",
             "bigbasket"
           ],
-          "percent": 2,
-          "source": "https://help.icicibank.com/amazon-pay/"
+          "percent": 1,
+          "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card"
         },
         {
           "id": "apicici_base",
