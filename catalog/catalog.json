@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.07-1",
+  "version": "2026.12.08-1",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -794,7 +794,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-04"
+      "checkedOn": "2026-12-08"
     },
     {
       "id": "sbi_cashback",
@@ -864,7 +864,7 @@
         "millennia"
       ],
       "verified": true,
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "caps": [
         {
           "id": "mil_partner",
@@ -1033,7 +1033,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-08"
     },
     {
       "id": "flipkart_axis",
@@ -1085,7 +1085,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-08"
     },
     {
       "id": "axis_ace",
@@ -1133,7 +1133,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-08"
     },
     {
       "id": "hsbc_live_plus",
@@ -1183,7 +1183,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-08"
     },
     {
       "id": "sbi_simplyclick",
@@ -1324,7 +1324,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-08"
     },
     {
       "id": "amex_mrcc",
@@ -1353,7 +1353,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-08"
     },
     {
       "id": "hdfc_millennia_diners",
@@ -1376,7 +1376,7 @@
         "millennia diners"
       ],
       "verified": true,
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "caps": [
         {
           "id": "mil_partner_d",
@@ -1439,7 +1439,7 @@
         "ornge"
       ],
       "verified": true,
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "caps": [
         {
           "id": "orn_swiggy",
@@ -1545,7 +1545,7 @@
         "mega saver"
       ],
       "verified": true,
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "caps": [
         {
           "id": "upi_3",
@@ -1654,7 +1654,7 @@
         "platinum chip"
       ],
       "verified": true,
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "rules": [
         {
           "id": "plat_util",
@@ -1695,7 +1695,7 @@
         "sapphiro"
       ],
       "verified": true,
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "rules": [
         {
           "id": "sap_intl",
@@ -2030,117 +2030,6 @@
       "source": "https://www.hdfc.bank.in/ps/offers/bigbasket",
       "quote": "Get flat Rs 4,000 on Iphone 17 Pro & 17 Pro Max on the BigBasket App",
       "checkedOn": "2026-12-04"
-    },
-    {
-      "id": "easemytrip_hdfc_f8704fae",
-      "title": "Get Rs.120 off on min booking amount of Rs.1,200 for bus booking.",
-      "merchants": [
-        "easemytrip"
-      ],
-      "issuers": [
-        "HDFC"
-      ],
-      "excludeCards": [
-        "amazon_pay_icici",
-        "sbi_cashback",
-        "hdfc_millennia",
-        "swiggy_hdfc",
-        "tata_neu_infinity_hdfc",
-        "flipkart_axis",
-        "axis_ace",
-        "hsbc_live_plus",
-        "sbi_simplyclick",
-        "hdfc_regalia_gold",
-        "hdfc_infinia",
-        "amex_mrcc",
-        "hdfc_millennia_diners",
-        "swiggy_ornge_hdfc",
-        "hdfc_upi_rupay",
-        "sbi_pulse",
-        "icici_platinum",
-        "icici_sapphiro"
-      ],
-      "flat": 120,
-      "minTxn": 1200,
-      "validFrom": "2026-12-05",
-      "validTo": "2026-12-31",
-      "source": "https://www.hdfc.bank.in/ps/offers/easemytrip",
-      "quote": "Get Rs.120 off on min booking amount of Rs.1,200 for bus booking.",
-      "checkedOn": "2026-12-05"
-    },
-    {
-      "id": "easemytrip_hdfc_b32e34db",
-      "title": "Get Rs.1000 off on min booking amount of Rs.15,000 for international flight.",
-      "merchants": [
-        "easemytrip"
-      ],
-      "issuers": [
-        "HDFC"
-      ],
-      "excludeCards": [
-        "amazon_pay_icici",
-        "sbi_cashback",
-        "hdfc_millennia",
-        "swiggy_hdfc",
-        "tata_neu_infinity_hdfc",
-        "flipkart_axis",
-        "axis_ace",
-        "hsbc_live_plus",
-        "sbi_simplyclick",
-        "hdfc_regalia_gold",
-        "hdfc_infinia",
-        "amex_mrcc",
-        "hdfc_millennia_diners",
-        "swiggy_ornge_hdfc",
-        "hdfc_upi_rupay",
-        "sbi_pulse",
-        "icici_platinum",
-        "icici_sapphiro"
-      ],
-      "flat": 1000,
-      "minTxn": 15000,
-      "validFrom": "2026-12-05",
-      "validTo": "2026-12-31",
-      "source": "https://www.hdfc.bank.in/ps/offers/easemytrip",
-      "quote": "Get Rs.1000 off on min booking amount of Rs.15,000 for international flight.",
-      "checkedOn": "2026-12-05"
-    },
-    {
-      "id": "easemytrip_hdfc_a9163a96",
-      "title": "Get INR 500 off on min. booking amount of INR 3,500 for hotel booking",
-      "merchants": [
-        "easemytrip"
-      ],
-      "issuers": [
-        "HDFC"
-      ],
-      "excludeCards": [
-        "amazon_pay_icici",
-        "sbi_cashback",
-        "hdfc_millennia",
-        "swiggy_hdfc",
-        "tata_neu_infinity_hdfc",
-        "flipkart_axis",
-        "axis_ace",
-        "hsbc_live_plus",
-        "sbi_simplyclick",
-        "hdfc_regalia_gold",
-        "hdfc_infinia",
-        "amex_mrcc",
-        "hdfc_millennia_diners",
-        "swiggy_ornge_hdfc",
-        "hdfc_upi_rupay",
-        "sbi_pulse",
-        "icici_platinum",
-        "icici_sapphiro"
-      ],
-      "flat": 500,
-      "minTxn": 3500,
-      "validFrom": "2026-12-05",
-      "validTo": "2026-12-31",
-      "source": "https://www.hdfc.bank.in/ps/offers/easemytrip",
-      "quote": "Get INR 500 off on min. booking amount of INR 3,500 for hotel booking",
-      "checkedOn": "2026-12-05"
     },
     {
       "id": "flipkart_hdfc_f0faf545",
