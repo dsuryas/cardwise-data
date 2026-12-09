@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.08-1",
+  "version": "2026.12.09-1",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -843,7 +843,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "hdfc_millennia",
@@ -864,7 +864,7 @@
         "millennia"
       ],
       "verified": true,
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "caps": [
         {
           "id": "mil_partner",
@@ -1033,7 +1033,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-08"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "flipkart_axis",
@@ -1085,7 +1085,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-08"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "axis_ace",
@@ -1133,7 +1133,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-08"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "hsbc_live_plus",
@@ -1183,7 +1183,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-08"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "sbi_simplyclick",
@@ -1249,7 +1249,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "hdfc_regalia_gold",
@@ -1324,7 +1324,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-08"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "amex_mrcc",
@@ -1353,7 +1353,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-08"
+      "checkedOn": "2026-12-09"
     },
     {
       "id": "hdfc_millennia_diners",
@@ -1376,7 +1376,7 @@
         "millennia diners"
       ],
       "verified": true,
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "caps": [
         {
           "id": "mil_partner_d",
@@ -1439,7 +1439,7 @@
         "ornge"
       ],
       "verified": true,
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "caps": [
         {
           "id": "orn_swiggy",
@@ -1545,7 +1545,7 @@
         "mega saver"
       ],
       "verified": true,
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "caps": [
         {
           "id": "upi_3",
@@ -1654,7 +1654,7 @@
         "platinum chip"
       ],
       "verified": true,
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "rules": [
         {
           "id": "plat_util",
@@ -1695,7 +1695,7 @@
         "sapphiro"
       ],
       "verified": true,
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "rules": [
         {
           "id": "sap_intl",
@@ -2229,38 +2229,6 @@
       "source": "https://www.hdfc.bank.in/ps/offers/croma",
       "quote": "1.5% Cashback on e-voucher purchase",
       "checkedOn": "2026-12-04"
-    },
-    {
-      "id": "tata_cliq_icici_fba8b73b",
-      "title": "Get 10% Instant Discount",
-      "merchants": [
-        "tata_cliq"
-      ],
-      "issuers": [
-        "ICICI"
-      ],
-      "percent": 10,
-      "validFrom": "2026-12-01",
-      "validTo": "2026-12-08",
-      "source": "https://www.icici.bank.in/offers",
-      "quote": "Get 10% Instant Discount",
-      "checkedOn": "2026-12-01"
-    },
-    {
-      "id": "ixigo_icici_fc4a0499",
-      "title": "Get 12% Discount on Flights",
-      "merchants": [
-        "ixigo"
-      ],
-      "issuers": [
-        "ICICI"
-      ],
-      "percent": 12,
-      "validFrom": "2026-12-01",
-      "validTo": "2026-12-08",
-      "source": "https://www.icici.bank.in/offers",
-      "quote": "Get 12% Discount on Flights",
-      "checkedOn": "2026-12-01"
     },
     {
       "id": "swiggy_hdfc_57cb54ea",
