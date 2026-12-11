@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.10-1",
+  "version": "2026.12.11-1",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -794,7 +794,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "sbi_cashback",
@@ -843,7 +843,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "hdfc_millennia",
@@ -864,7 +864,7 @@
         "millennia"
       ],
       "verified": true,
-      "checkedOn": "2026-12-10",
+      "checkedOn": "2026-12-11",
       "caps": [
         {
           "id": "mil_partner",
@@ -1033,7 +1033,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "flipkart_axis",
@@ -1085,7 +1085,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "axis_ace",
@@ -1133,7 +1133,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "hsbc_live_plus",
@@ -1183,7 +1183,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "sbi_simplyclick",
@@ -1249,7 +1249,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "hdfc_regalia_gold",
@@ -1324,7 +1324,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "amex_mrcc",
@@ -1353,7 +1353,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "hdfc_millennia_diners",
@@ -1439,7 +1439,7 @@
         "ornge"
       ],
       "verified": true,
-      "checkedOn": "2026-12-10",
+      "checkedOn": "2026-12-11",
       "caps": [
         {
           "id": "orn_swiggy",
@@ -1545,7 +1545,7 @@
         "mega saver"
       ],
       "verified": true,
-      "checkedOn": "2026-12-10",
+      "checkedOn": "2026-12-11",
       "caps": [
         {
           "id": "upi_3",
@@ -1654,7 +1654,7 @@
         "platinum chip"
       ],
       "verified": true,
-      "checkedOn": "2026-12-10",
+      "checkedOn": "2026-12-11",
       "rules": [
         {
           "id": "plat_util",
@@ -1695,7 +1695,7 @@
         "sapphiro"
       ],
       "verified": true,
-      "checkedOn": "2026-12-10",
+      "checkedOn": "2026-12-11",
       "rules": [
         {
           "id": "sap_intl",
@@ -1731,7 +1731,7 @@
   "offers": [
     {
       "id": "bookmyshow_hsbc_72e1abf7",
-      "title": "10% off on live events, up to ₹1000/month on all HSBC Credit Cards on all day of the week",
+      "title": "10% off on live events",
       "merchants": [
         "bookmyshow"
       ],
@@ -1740,6 +1740,9 @@
       ],
       "percent": 10,
       "maxBenefit": 1000,
+      "paymentModes": [
+        "FULL"
+      ],
       "days": [
         "MONDAY",
         "TUESDAY",
@@ -1753,11 +1756,11 @@
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/bookmyshow-saturday/",
       "quote": "10% off on live events, up to ₹1000/month on all HSBC Credit Cards on all day of the week",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "nykaa_hsbc_b23c7428",
-      "title": "Nykaa",
+      "title": "Nykaa Offer",
       "merchants": [
         "nykaa"
       ],
@@ -1766,15 +1769,15 @@
       ],
       "percent": 10,
       "maxBenefit": 1000,
-      "validFrom": "2026-12-03",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Enjoy 10% off up to INR 1,000 on Nykaa Beauty and Nykaa Fashion.",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "zomato_hsbc_0ec47d66",
-      "title": "District by Zomato",
+      "title": "District by Zomato Offer",
       "merchants": [
         "zomato"
       ],
@@ -1782,11 +1785,11 @@
         "HSBC"
       ],
       "percent": 10,
-      "validFrom": "2026-12-03",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Save 10% on dining, activities and shopping. Plus, enjoy buy-one-get-one cinema tickets for less and enjoy movies on the big screen for less.",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "blinkit_hdfc_2424dd96",
@@ -1814,11 +1817,11 @@
         "HDFC"
       ],
       "percent": 5,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2027-06-30",
       "source": "https://www.hdfc.bank.in/ps/offers/make-my-trip",
       "quote": "5% Cashback on hotel booking",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "makemytrip_hdfc_9f9e83db",
@@ -1830,11 +1833,11 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 6,
-      "validFrom": "2026-12-04",
+      "validFrom": "2026-12-11",
       "validTo": "2027-06-30",
       "source": "https://www.hdfc.bank.in/ps/offers/make-my-trip",
       "quote": "6% Cashback on hotel booking",
-      "checkedOn": "2026-12-04"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "cleartrip_hdfc_a068e4bf",
@@ -1929,11 +1932,11 @@
         "HDFC"
       ],
       "flat": 4000,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/bigbasket",
       "quote": "Get flat Rs 4,000 on Iphone 17 Pro & 17 Pro Max on the BigBasket App",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "swiggy_hdfc_e55e8a44",
@@ -1993,43 +1996,11 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 6,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2027-06-30",
       "source": "https://www.hdfc.bank.in/ps/offers/myntra",
       "quote": "6% Cashback on Myntra purchase",
-      "checkedOn": "2026-12-10"
-    },
-    {
-      "id": "tata_cliq_hdfc_2a0c695d",
-      "title": "Flat 6.5% Instant Discount",
-      "merchants": [
-        "tata_cliq"
-      ],
-      "cards": [
-        "tata_neu_infinity_hdfc"
-      ],
-      "percent": 6.5,
-      "validFrom": "2026-12-04",
-      "validTo": "2027-06-30",
-      "source": "https://www.hdfc.bank.in/ps/offers/tata-cliq",
-      "quote": "Flat 6.5% Instant Discount TATA NEU INFINITY",
-      "checkedOn": "2026-12-04"
-    },
-    {
-      "id": "tata_cliq_hdfc_628699fa",
-      "title": "Flat 6.5% Instant Discount",
-      "merchants": [
-        "tata_cliq"
-      ],
-      "issuers": [
-        "HDFC"
-      ],
-      "percent": 6.5,
-      "validFrom": "2026-12-04",
-      "validTo": "2027-06-30",
-      "source": "https://www.hdfc.bank.in/ps/offers/tata-cliq",
-      "quote": "Flat 6.5% Instant Discount TATA NEU PLUS",
-      "checkedOn": "2026-12-04"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "croma_hdfc_c5befa3a",
@@ -2042,15 +2013,11 @@
       ],
       "flat": 4000,
       "maxBenefit": 4000,
-      "paymentModes": [
-        "FULL",
-        "EMI"
-      ],
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/croma",
       "quote": "Get Flat ₹4,000 discount on Apple Iphone 17 Pro & 17 Pro Max with HDFC Bank Credit Cards & EASYEMI on Debit/Credit Cards",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "croma_hdfc_f9e6da96",
@@ -2129,11 +2096,11 @@
         "HDFC"
       ],
       "percent": 12.5,
-      "validFrom": "2026-12-10",
-      "validTo": "2027-06-30",
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/make-my-trip",
       "quote": "Flat 12.5% Instant Discount",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "makemytrip_hdfc_c608f1dd",
@@ -2162,11 +2129,11 @@
       ],
       "percent": 10,
       "maxBenefit": 100,
-      "validFrom": "2026-12-05",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/cleartrip",
       "quote": "Get 10% off on AC Train Bookings – Up to Rs. 100 Off",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "swiggy_instamart_hdfc_8c5635a5",
@@ -2194,15 +2161,15 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 1.5,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/ajio",
       "quote": "1.5% Cashback on e-voucher purchase",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "tata_cliq_hsbc_5ec7da23",
-      "title": "Tata CliQ Luxury",
+      "title": "Tata CliQ Luxury Offer",
       "merchants": [
         "tata_cliq"
       ],
@@ -2211,15 +2178,15 @@
       ],
       "percent": 20,
       "maxBenefit": 15000,
-      "validFrom": "2026-12-03",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Enjoy 20% off up to INR 15,000",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "vijay_sales_hsbc_69f9470d",
-      "title": "Vijay Sales",
+      "title": "Vijay Sales Offer",
       "merchants": [
         "vijay_sales"
       ],
@@ -2228,15 +2195,15 @@
       ],
       "percent": 20,
       "maxBenefit": 10000,
-      "validFrom": "2026-12-03",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Enjoy 20% off up to INR 10,000",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "nykaa_hsbc_41f0efd0",
-      "title": "Nykaa Beauty",
+      "title": "Nykaa Beauty Offer",
       "merchants": [
         "nykaa"
       ],
@@ -2245,15 +2212,15 @@
       ],
       "percent": 20,
       "maxBenefit": 2000,
-      "validFrom": "2026-12-03",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Enjoy 20% off up to INR 2,000",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "amazon_hsbc_66a15995",
-      "title": "Amazon",
+      "title": "Amazon Offer",
       "merchants": [
         "amazon"
       ],
@@ -2263,15 +2230,15 @@
       "percent": 20,
       "maxBenefit": 3000,
       "minTxn": 10000,
-      "validFrom": "2026-12-03",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Enjoy 20% off, up to INR3,000, when you spend INR10,000 or more.",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "myntra_hsbc_522ce026",
-      "title": "Myntra",
+      "title": "Myntra Offer",
       "merchants": [
         "myntra"
       ],
@@ -2281,11 +2248,11 @@
       "percent": 20,
       "maxBenefit": 2500,
       "minTxn": 10000,
-      "validFrom": "2026-12-03",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hsbc.co.in/credit-cards/offers/",
       "quote": "Enjoy 20% off, up to INR2,500, when you spend INR10,000 or more.",
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "amazon_hdfc_24bee5ef",
@@ -2313,11 +2280,14 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 5,
-      "validFrom": "2026-12-06",
-      "validTo": "2027-06-30",
+      "paymentModes": [
+        "FULL"
+      ],
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/amazon",
       "quote": "Flat 5% Instant Discount",
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "flipkart_hdfc_a86dc14d",
@@ -2331,7 +2301,6 @@
       "excludeCards": [
         "amazon_pay_icici",
         "sbi_cashback",
-        "hdfc_millennia",
         "swiggy_hdfc",
         "tata_neu_infinity_hdfc",
         "flipkart_axis",
@@ -2354,11 +2323,11 @@
         "FULL",
         "EMI"
       ],
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/flipkart",
       "quote": "Get 10% Instant Discount up to Rs 8,000 with HDFC Bank Credit Cards and EASYEMI on Credit Cards",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "zepto_hdfc_9da39a0a",
@@ -2399,15 +2368,15 @@
       "paymentModes": [
         "EMI"
       ],
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/reliance-digital",
-      "quote": "Reliance Digital - Apple 17 Pro & 17 Pro Max Offer\nGet Flat Rs. 5,000 Discount on Apple Iphone 17 Pro & 17 Pro Max at Reliance Digital with HDFC Bank EASYEMI on Debit/Credit Card",
-      "checkedOn": "2026-12-10"
+      "quote": "Get Flat Rs. 5,000 Discount on Apple Iphone 17 Pro & 17 Pro Max at Reliance Digital with HDFC Bank EASYEMI on Debit/Credit Card",
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "reliance_digital_hdfc_22494d2e",
-      "title": "Reliance Digital - EVERYDAY EMI",
+      "title": "Reliance Digital – EVERYDAY EMI: Get 7.5% Instant Discount up to ₹3,000 with EASYEMI on HDFC Bank Debit/Credit Cards",
       "merchants": [
         "reliance_digital"
       ],
@@ -2419,11 +2388,11 @@
       "paymentModes": [
         "EMI"
       ],
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/reliance-digital",
       "quote": "Reliance Digital – EVERYDAY EMI: Get 7.5% Instant Discount up to ₹3,000 with EASYEMI on HDFC Bank Debit/Credit Cards",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "myntra_hdfc_29f42817",
@@ -2504,11 +2473,11 @@
       "paymentModes": [
         "EMI"
       ],
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/zepto",
       "quote": "Get 5% Instant Discount up to Rs. 4,000 on orders above Rs. 3,000 with EASYEMI on HDFC Bank Credit Cards",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "ajio_hdfc_536f4e18",
@@ -2520,11 +2489,11 @@
         "HDFC"
       ],
       "percent": 5,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/ajio",
       "quote": "5% Cashback on e-voucher purchase",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "ajio_hdfc_b94eb64e",
@@ -2536,45 +2505,85 @@
         "HDFC"
       ],
       "percent": 1,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/ajio",
       "quote": "1% Cashback on e-voucher purchase",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "easemytrip_hdfc_0111f414",
-      "title": "Get Rs.120 off on min booking amount of Rs.1,200 for bus booking",
+      "title": "Get Rs.120 off on min booking amount of Rs.1,200 for bus booking.",
       "merchants": [
         "easemytrip"
       ],
       "issuers": [
         "HDFC"
+      ],
+      "excludeCards": [
+        "amazon_pay_icici",
+        "sbi_cashback",
+        "hdfc_millennia",
+        "swiggy_hdfc",
+        "tata_neu_infinity_hdfc",
+        "flipkart_axis",
+        "axis_ace",
+        "hsbc_live_plus",
+        "sbi_simplyclick",
+        "hdfc_regalia_gold",
+        "hdfc_infinia",
+        "amex_mrcc",
+        "hdfc_millennia_diners",
+        "swiggy_ornge_hdfc",
+        "hdfc_upi_rupay",
+        "sbi_pulse",
+        "icici_platinum",
+        "icici_sapphiro"
       ],
       "flat": 120,
       "minTxn": 1200,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/easemytrip",
       "quote": "Get Rs.120 off on min booking amount of Rs.1,200 for bus booking.",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "easemytrip_hdfc_63bd23a3",
-      "title": "Get Rs.1000 off on min booking amount of Rs.15,000 for international flight",
+      "title": "Get Rs.1000 off on min booking amount of Rs.15,000 for international flight.",
       "merchants": [
         "easemytrip"
       ],
       "issuers": [
         "HDFC"
       ],
+      "excludeCards": [
+        "amazon_pay_icici",
+        "sbi_cashback",
+        "hdfc_millennia",
+        "swiggy_hdfc",
+        "tata_neu_infinity_hdfc",
+        "flipkart_axis",
+        "axis_ace",
+        "hsbc_live_plus",
+        "sbi_simplyclick",
+        "hdfc_regalia_gold",
+        "hdfc_infinia",
+        "amex_mrcc",
+        "hdfc_millennia_diners",
+        "swiggy_ornge_hdfc",
+        "hdfc_upi_rupay",
+        "sbi_pulse",
+        "icici_platinum",
+        "icici_sapphiro"
+      ],
       "flat": 1000,
       "minTxn": 15000,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/easemytrip",
       "quote": "Get Rs.1000 off on min booking amount of Rs.15,000 for international flight.",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "id": "easemytrip_hdfc_a9163a96",
@@ -2585,13 +2594,167 @@
       "issuers": [
         "HDFC"
       ],
+      "excludeCards": [
+        "amazon_pay_icici",
+        "sbi_cashback",
+        "hdfc_millennia",
+        "swiggy_hdfc",
+        "tata_neu_infinity_hdfc",
+        "flipkart_axis",
+        "axis_ace",
+        "hsbc_live_plus",
+        "sbi_simplyclick",
+        "hdfc_regalia_gold",
+        "hdfc_infinia",
+        "amex_mrcc",
+        "hdfc_millennia_diners",
+        "swiggy_ornge_hdfc",
+        "hdfc_upi_rupay",
+        "sbi_pulse",
+        "icici_platinum",
+        "icici_sapphiro"
+      ],
       "flat": 500,
       "minTxn": 3500,
-      "validFrom": "2026-12-10",
+      "validFrom": "2026-12-11",
       "validTo": "2026-12-31",
       "source": "https://www.hdfc.bank.in/ps/offers/easemytrip",
       "quote": "Get INR 500 off on min. booking amount of INR 3,500 for hotel booking",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "flipkart_hdfc_1b59dcf6",
+      "title": "Flat 5% Instant Discount",
+      "merchants": [
+        "flipkart"
+      ],
+      "cards": [
+        "tata_neu_infinity_hdfc"
+      ],
+      "percent": 5,
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
+      "source": "https://www.hdfc.bank.in/ps/offers/flipkart",
+      "quote": "Flat 5% Instant Discount",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "tata_cliq_hdfc_0bbe1e19",
+      "title": "Flat 8.5% Instant Discount",
+      "merchants": [
+        "tata_cliq"
+      ],
+      "issuers": [
+        "HDFC"
+      ],
+      "percent": 8.5,
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
+      "source": "https://www.hdfc.bank.in/ps/offers/tata-cliq",
+      "quote": "Flat 8.5% Instant Discount",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "tata_cliq_hdfc_5e5aa576",
+      "title": "Flat 8.5% Instant Discount",
+      "merchants": [
+        "tata_cliq"
+      ],
+      "cards": [
+        "tata_neu_infinity_hdfc"
+      ],
+      "percent": 8.5,
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
+      "source": "https://www.hdfc.bank.in/ps/offers/tata-cliq",
+      "quote": "Flat 8.5% Instant Discount",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "cleartrip_hdfc_f584fe28",
+      "title": "6% Cashback on hotel booking",
+      "merchants": [
+        "cleartrip"
+      ],
+      "issuers": [
+        "HDFC"
+      ],
+      "percent": 6,
+      "validFrom": "2026-12-11",
+      "validTo": "2027-06-30",
+      "source": "https://www.hdfc.bank.in/ps/offers/cleartrip",
+      "quote": "6% Cashback on hotel booking",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "ixigo_hdfc_fdc2364d",
+      "title": "Flat 7.5% Instant Discount",
+      "merchants": [
+        "ixigo"
+      ],
+      "cards": [
+        "tata_neu_infinity_hdfc"
+      ],
+      "percent": 7.5,
+      "paymentModes": [
+        "FULL"
+      ],
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
+      "source": "https://www.hdfc.bank.in/ps/offers/ixigo",
+      "quote": "Flat 7.5% Instant Discount",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "zepto_hdfc_9da96aca",
+      "title": "1.5% Cashback on e-voucher purchase",
+      "merchants": [
+        "zepto"
+      ],
+      "cards": [
+        "tata_neu_infinity_hdfc"
+      ],
+      "percent": 1.5,
+      "paymentModes": [
+        "FULL"
+      ],
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
+      "source": "https://www.hdfc.bank.in/ps/offers/zepto",
+      "quote": "1.5% Cashback on e-voucher purchase",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "bigbasket_hdfc_eb93ce05",
+      "title": "Bigbasket Voucher Save 1.5%",
+      "merchants": [
+        "bigbasket"
+      ],
+      "issuers": [
+        "HDFC"
+      ],
+      "percent": 1.5,
+      "validFrom": "2026-12-11",
+      "validTo": "2026-12-18",
+      "source": "https://www.hdfc.bank.in/ps/offers/bigbasket",
+      "quote": "Save more on groceries with BigBasket Save 1.5 %",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "id": "vijay_sales_hdfc_56b8a8ca",
+      "title": "1.5% Cashback on e-voucher purchase",
+      "merchants": [
+        "vijay_sales"
+      ],
+      "cards": [
+        "tata_neu_infinity_hdfc"
+      ],
+      "percent": 1.5,
+      "validFrom": "2026-12-11",
+      "validTo": "2027-01-31",
+      "source": "https://www.hdfc.bank.in/ps/offers/vijay-sales",
+      "quote": "1.5% Cashback on e-voucher purchase",
+      "checkedOn": "2026-12-11"
     }
   ],
   "fees": [
