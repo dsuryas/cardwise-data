@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24-1",
+  "version": "2026.12.24-2",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -1285,9 +1285,9 @@
             "nykaa",
             "reliance_digital"
           ],
-          "units": 20,
-          "perRupees": 150,
-          "cap": "rg_5x"
+          "cap": "rg_5x",
+          "percent": 5,
+          "source": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
         },
         {
           "id": "rg_base",
