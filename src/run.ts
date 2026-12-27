@@ -165,7 +165,8 @@ export async function runPipeline(
             log(`${s.id}: got ${page.text.length} chars via ${page.via} in ${secs(started)}s`);
             health[s.id] = { ok: true, via: page.via, usedUrl: page.url, chars: page.text.length, seconds: 0, failStreak: 0, lastOk: today };
             const key = `${s.id}@${url}`, hash = hashOf(page.text);
-            if (pageHashes.get(key) === hash) {
+            // A card waiting on a disagreement is always re-read, so a later run can settle it.
+            if (pageHashes.get(key) === hash && !card.termsChangedOn) {
               log(`${s.id}: page unchanged since it last confirmed the card, AI skipped`);
               staged.push(() => {
                 if (!card.verified || card.checkedOn === today) return [];
@@ -176,6 +177,19 @@ export async function runPipeline(
               break;
             }
             const check = await extractor.checkCard(card, catalog, page.text);
+            // Confirmer: every "changed" rule gets a second, blind read before anything can go live.
+            if (extractor.readRule) {
+              for (const chk of check.checks) {
+                if (chk.status !== "changed" || !acceptCheck(page.text, chk).ok) continue;
+                const rule = card.rules.find((r) => r.id === chk.ruleId);
+                if (!rule) continue;
+                try {
+                  chk.second = await extractor.readRule(card, rule, page.text);
+                } catch (e) {
+                  log(`${s.id}: second read of ${rule.id} failed: ${(e as Error).message}`);
+                }
+              }
+            }
             const strong = check.checks.filter((c) => c.status !== "not_found" && acceptCheck(page.text, c).ok).length;
             const apply = () => applyCardCheck(catalog, card.id, check, page.text, url, today);
             if (strong > 0) {

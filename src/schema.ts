@@ -47,6 +47,9 @@ export const Card = z.object({
   aliases: z.array(z.string()).optional(),
   verified: z.boolean().optional(),
   checkedOn: isoDate.optional(),
+  /** Set when the bank's page showed different terms that two independent reads couldn't agree on.
+   * The rules keep the last confirmed values; apps should say they may be out of date. Cleared by the next clean check. */
+  termsChangedOn: isoDate.optional(),
   caps: z.array(Cap).optional(),
   rules: z.array(Rule).min(1),
 });

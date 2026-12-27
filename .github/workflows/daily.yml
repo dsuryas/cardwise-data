@@ -53,6 +53,18 @@ jobs:
           git commit -F out/report.md
           git push
           echo "published=true" >> "$GITHUB_OUTPUT"
+      - name: Close review pull requests left for 7 days
+        # Unreviewed changes never go live: the app keeps the last confirmed numbers and shows
+        # "may be out of date" on those cards. If the page still differs, this run opens a fresh one.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cutoff=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh pr list --repo "$GITHUB_REPOSITORY" --label needs-review --state open --json number,createdAt \
+            --jq ".[] | select(.createdAt < \"$cutoff\") | .number" | while read -r n; do
+            gh pr close "$n" --repo "$GITHUB_REPOSITORY" --delete-branch \
+              --comment "Closed after 7 days without review. The live catalog kept the old numbers and marks these cards as possibly out of date."
+          done
       - name: Stage card-term changes for review
         if: steps.s.outputs.risky != '0'
         run: cp out/catalog.review.json catalog/catalog.json

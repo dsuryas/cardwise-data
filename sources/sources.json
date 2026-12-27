@@ -228,6 +228,48 @@
       "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card"
     },
     {
+      "id": "hdfc_tata_neu_plus",
+      "kind": "card",
+      "cardId": "hdfc_tata_neu_plus",
+      "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+    },
+    {
+      "id": "icici_coral",
+      "kind": "card",
+      "cardId": "icici_coral",
+      "url": "https://www.icicibank.com/personal-banking/cards/credit-card/coral-credit-card"
+    },
+    {
+      "id": "kotak_cashback_plus",
+      "kind": "card",
+      "cardId": "kotak_cashback_plus",
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html"
+    },
+    {
+      "id": "kotak_811",
+      "kind": "card",
+      "cardId": "kotak_811",
+      "url": "https://www.kotak.com/en/personal-banking/cards/credit-cards/811-dream-different-credit-card.html"
+    },
+    {
+      "id": "kotak_pvr_platinum",
+      "kind": "card",
+      "cardId": "kotak_pvr_platinum",
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card/features.html"
+    },
+    {
+      "id": "idfc_first_millennia",
+      "kind": "card",
+      "cardId": "idfc_first_millennia",
+      "url": "https://www.idfcfirst.bank.in/credit-card/millennia"
+    },
+    {
+      "id": "sc_smart",
+      "kind": "card",
+      "cardId": "sc_smart",
+      "url": "https://www.sc.com/in/credit-cards/smart-credit-card/"
+    },
+    {
       "id": "offers_icici",
       "kind": "offers",
       "issuer": "ICICI",

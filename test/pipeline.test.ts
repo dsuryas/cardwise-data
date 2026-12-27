@@ -106,6 +106,44 @@ describe("card checks", () => {
     ch[0].applyTo!(review);
     expect(review.cards.find((x) => x.id === "amazon_pay_icici")!.rules[0].percent).toBe(3);
   });
+  it("applies a change live when a second, blind read agrees", () => {
+    const c = load();
+    const changedPage = page.replace("5% back on purchases", "3% back on purchases");
+    const quote = "Amazon Prime members can earn 3% back on purchases carried out on Amazon India";
+    const check: CardCheck = { checks: [{ ruleId: "apicici_amazon", status: "changed", percent: 3, quote, second: { status: "found", percent: 3, quote } }], newBenefits: [] };
+    const ch = applyCardCheck(c, "amazon_pay_icici", check, changedPage, "https://icici.example/faq", TODAY);
+    expect(ch.every((x) => x.level !== "RISKY")).toBe(true);
+    const card = c.cards.find((x) => x.id === "amazon_pay_icici")!;
+    expect(card.rules[0].percent).toBe(3);
+    expect(card.termsChangedOn).toBeUndefined();
+    expect(card.checkedOn).toBe(TODAY);
+  });
+  it("keeps the old rate and marks the card when the two reads disagree", () => {
+    const c = load();
+    const changedPage = page.replace("5% back on purchases", "3% back on purchases");
+    const quote = "Amazon Prime members can earn 3% back on purchases carried out on Amazon India";
+    const check: CardCheck = { checks: [{ ruleId: "apicici_amazon", status: "changed", percent: 3, quote, second: { status: "found", percent: 2, quote: "Get 1% back for all other payments" } }], newBenefits: [] };
+    const ch = applyCardCheck(c, "amazon_pay_icici", check, changedPage, "https://icici.example/faq", TODAY);
+    expect(ch[0].level).toBe("RISKY");
+    expect(ch[0].what).toContain("was **5%");
+    const card = c.cards.find((x) => x.id === "amazon_pay_icici")!;
+    expect(card.rules[0].percent).toBe(5);
+    expect(card.termsChangedOn).toBe(TODAY);
+  });
+  it("doesn't trust a second read whose numbers aren't in its quote", () => {
+    const c = load();
+    const changedPage = page.replace("5% back on purchases", "3% back on purchases");
+    const quote = "Amazon Prime members can earn 3% back on purchases carried out on Amazon India";
+    const check: CardCheck = { checks: [{ ruleId: "apicici_amazon", status: "changed", percent: 3, quote, second: { status: "found", percent: 3, quote: "Get 1% back for all other payments" } }], newBenefits: [] };
+    const ch = applyCardCheck(c, "amazon_pay_icici", check, changedPage, "https://icici.example/faq", TODAY);
+    expect(ch[0].level).toBe("RISKY");
+  });
+  it("clears the out-of-date mark once the page checks out", () => {
+    const c = load();
+    c.cards.find((x) => x.id === "amazon_pay_icici")!.termsChangedOn = "2026-11-01";
+    applyCardCheck(c, "amazon_pay_icici", same, page, "https://icici.example/faq", TODAY);
+    expect(c.cards.find((x) => x.id === "amazon_pay_icici")!.termsChangedOn).toBeUndefined();
+  });
   it("treats a 'changed' with identical numbers as a confirmation", () => {
     const c = load();
     const check: CardCheck = { checks: [{ ruleId: "apicici_amazon", status: "changed", percent: 5, quote: "Amazon Prime members can earn 5% back on purchases carried out on Amazon India" }], newBenefits: [] };

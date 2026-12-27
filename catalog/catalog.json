@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.27-1",
+  "version": "2026.12.27-2",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -53,6 +53,24 @@
     {
       "id": "hdfc_cashpoints_upi",
       "name": "HDFC CashPoints (UPI RuPay)",
+      "kind": "POINTS",
+      "rupeesPerUnit": 0.25
+    },
+    {
+      "id": "hdfc_cashpoints_025",
+      "name": "CashPoints",
+      "kind": "POINTS",
+      "rupeesPerUnit": 0.25
+    },
+    {
+      "id": "kotak_rp",
+      "name": "Kotak reward",
+      "kind": "POINTS",
+      "rupeesPerUnit": 0.25
+    },
+    {
+      "id": "idfc_rp",
+      "name": "IDFC FIRST reward",
       "kind": "POINTS",
       "rupeesPerUnit": 0.25
     }
@@ -385,7 +403,8 @@
         "amzn",
         "amazon.in",
         "great indian festival"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "flipkart",
@@ -395,8 +414,10 @@
         "flipkart",
         "fk",
         "big billion days",
-        "bbd"
-      ]
+        "bbd",
+        "fkrt"
+      ],
+      "online": true
     },
     {
       "id": "myntra",
@@ -404,7 +425,8 @@
       "category": "fashion",
       "aliases": [
         "myntra"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "ajio",
@@ -412,7 +434,8 @@
       "category": "fashion",
       "aliases": [
         "ajio"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "nykaa",
@@ -420,7 +443,8 @@
       "category": "beauty",
       "aliases": [
         "nykaa"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "tata_cliq",
@@ -430,7 +454,8 @@
         "tata cliq",
         "tatacliq",
         "cliq"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "westside",
@@ -466,7 +491,8 @@
       "aliases": [
         "blinkit",
         "grofers"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "zepto",
@@ -474,7 +500,8 @@
       "category": "groceries",
       "aliases": [
         "zepto"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "bigbasket",
@@ -485,7 +512,8 @@
         "big basket",
         "bb now",
         "bbnow"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "swiggy_instamart",
@@ -494,7 +522,8 @@
       "aliases": [
         "instamart",
         "swiggy instamart"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "swiggy",
@@ -502,7 +531,8 @@
       "category": "food_delivery",
       "aliases": [
         "swiggy"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "zomato",
@@ -510,7 +540,8 @@
       "category": "food_delivery",
       "aliases": [
         "zomato"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "makemytrip",
@@ -520,7 +551,8 @@
         "makemytrip",
         "make my trip",
         "mmt"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "cleartrip",
@@ -528,7 +560,8 @@
       "category": "flights",
       "aliases": [
         "cleartrip"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "air_india",
@@ -536,7 +569,8 @@
       "category": "flights",
       "aliases": [
         "air india"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "irctc",
@@ -544,7 +578,8 @@
       "category": "rail",
       "aliases": [
         "irctc"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "uber",
@@ -552,15 +587,20 @@
       "category": "cabs",
       "aliases": [
         "uber"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "ola",
       "name": "Ola",
       "category": "cabs",
       "aliases": [
-        "ola"
-      ]
+        "ola",
+        "ola cabs",
+        "olacabs",
+        "ani technologies"
+      ],
+      "online": true
     },
     {
       "id": "bookmyshow",
@@ -569,8 +609,10 @@
       "aliases": [
         "bookmyshow",
         "book my show",
-        "bms"
-      ]
+        "bms",
+        "bigtree"
+      ],
+      "online": true
     },
     {
       "id": "pvr",
@@ -579,7 +621,8 @@
       "aliases": [
         "pvr",
         "inox"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "tanishq",
@@ -597,7 +640,8 @@
       "aliases": [
         "caratlane",
         "carat lane"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "tata_1mg",
@@ -606,7 +650,8 @@
       "aliases": [
         "1mg",
         "tata 1mg"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "indian_oil",
@@ -646,7 +691,8 @@
       "category": "utilities",
       "aliases": [
         "jio"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "airtel",
@@ -654,7 +700,8 @@
       "category": "utilities",
       "aliases": [
         "airtel"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "cult_fit",
@@ -664,8 +711,10 @@
         "cult",
         "cultfit",
         "cult.fit",
-        "cult fit"
-      ]
+        "cult fit",
+        "curefit"
+      ],
+      "online": true
     },
     {
       "id": "sony_liv",
@@ -674,7 +723,8 @@
       "aliases": [
         "sonyliv",
         "sony liv"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "netflix",
@@ -682,7 +732,8 @@
       "category": "subscriptions",
       "aliases": [
         "netflix"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "hotstar",
@@ -692,7 +743,8 @@
         "hotstar",
         "jiohotstar",
         "jio hotstar"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "meesho",
@@ -700,7 +752,8 @@
       "category": "shopping",
       "aliases": [
         "meesho"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "easemytrip",
@@ -710,7 +763,8 @@
         "easemytrip",
         "ease my trip",
         "emt"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "ixigo",
@@ -718,7 +772,8 @@
       "category": "travel",
       "aliases": [
         "ixigo"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "yatra",
@@ -726,7 +781,8 @@
       "category": "travel",
       "aliases": [
         "yatra"
-      ]
+      ],
+      "online": true
     },
     {
       "id": "vijay_sales",
@@ -744,6 +800,50 @@
       "online": false,
       "aliases": [
         "decathlon"
+      ]
+    },
+    {
+      "id": "tata_neu",
+      "name": "Tata Neu",
+      "category": "shopping",
+      "online": true,
+      "aliases": [
+        "tata neu",
+        "tataneu"
+      ]
+    },
+    {
+      "id": "reliance_smart",
+      "name": "Reliance Smart",
+      "category": "groceries",
+      "online": false,
+      "aliases": [
+        "reliance smart",
+        "smart bazaar",
+        "reliance retail"
+      ]
+    },
+    {
+      "id": "apollo_247",
+      "name": "Apollo 24|7",
+      "category": "pharmacy",
+      "online": true,
+      "aliases": [
+        "apollo 24",
+        "apollo247",
+        "apollo pharmacy",
+        "apollo pharmacies"
+      ]
+    },
+    {
+      "id": "dominos",
+      "name": "Domino's",
+      "category": "dining",
+      "online": true,
+      "aliases": [
+        "dominos",
+        "domino's",
+        "jubilant"
       ]
     }
   ],
@@ -1033,7 +1133,9 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-27"
+      "checkedOn": "2026-12-27",
+      "family": "tata_neu",
+      "tier": 2
     },
     {
       "id": "flipkart_axis",
@@ -1724,6 +1826,453 @@
           "units": 2,
           "perRupees": 100,
           "source": "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-card/key-privileges"
+        }
+      ]
+    },
+    {
+      "id": "hdfc_moneyback_plus",
+      "issuer": "HDFC",
+      "name": "HDFC MoneyBack+",
+      "network": "VISA",
+      "currency": "hdfc_cashpoints_025",
+      "annualFee": 500,
+      "feeWaiverSpend": 50000,
+      "family": "hdfc_cashback",
+      "tier": 0,
+      "excludes": [
+        "fuel",
+        "government",
+        "insurance",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "moneyback plus",
+        "moneyback+",
+        "money back plus"
+      ],
+      "verified": false,
+      "caps": [
+        {
+          "id": "mbp_partner",
+          "period": "STATEMENT_CYCLE",
+          "limit": 2500
+        }
+      ],
+      "rules": [
+        {
+          "id": "mbp_partners",
+          "label": "on Amazon, BigBasket, Flipkart, Reliance Smart, Swiggy (10X)",
+          "units": 20,
+          "perRupees": 150,
+          "cap": "mbp_partner",
+          "merchants": [
+            "amazon",
+            "flipkart",
+            "swiggy",
+            "bigbasket",
+            "reliance_smart"
+          ],
+          "source": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card"
+        },
+        {
+          "id": "mbp_base",
+          "label": "everywhere else",
+          "units": 2,
+          "perRupees": 150,
+          "source": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card"
+        }
+      ]
+    },
+    {
+      "id": "hdfc_tata_neu_plus",
+      "issuer": "HDFC",
+      "name": "Tata Neu Plus HDFC Bank",
+      "network": "RUPAY",
+      "currency": "neucoins",
+      "annualFee": 499,
+      "feeWaiverSpend": 100000,
+      "family": "tata_neu",
+      "tier": 1,
+      "excludes": [
+        "fuel",
+        "government",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "tata neu plus",
+        "neu plus"
+      ],
+      "verified": false,
+      "caps": [
+        {
+          "id": "tnp_upi",
+          "period": "STATEMENT_CYCLE",
+          "limit": 500
+        }
+      ],
+      "rules": [
+        {
+          "id": "tnp_tata",
+          "label": "on Tata Neu and partner Tata brands",
+          "percent": 2,
+          "merchants": [
+            "tata_neu",
+            "tata_cliq",
+            "bigbasket",
+            "tata_1mg",
+            "croma",
+            "westside",
+            "tanishq",
+            "caratlane"
+          ],
+          "source": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+        },
+        {
+          "id": "tnp_upi",
+          "label": "on UPI",
+          "channels": [
+            "UPI_QR"
+          ],
+          "percent": 1,
+          "cap": "tnp_upi",
+          "source": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+        },
+        {
+          "id": "tnp_base",
+          "label": "everywhere else",
+          "percent": 1,
+          "source": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+        }
+      ]
+    },
+    {
+      "id": "axis_airtel",
+      "issuer": "Axis",
+      "name": "Airtel Axis Bank",
+      "network": "MASTERCARD",
+      "currency": "cashback",
+      "annualFee": 500,
+      "feeWaiverSpend": 200000,
+      "excludes": [
+        "education",
+        "fuel",
+        "government",
+        "insurance",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "airtel axis",
+        "airtel card"
+      ],
+      "verified": false,
+      "caps": [
+        {
+          "id": "aa_airtel",
+          "period": "STATEMENT_CYCLE",
+          "limit": 250
+        },
+        {
+          "id": "aa_food",
+          "period": "STATEMENT_CYCLE",
+          "limit": 500
+        }
+      ],
+      "rules": [
+        {
+          "id": "aa_airtel",
+          "label": "on Airtel bills in the Airtel Thanks app",
+          "percent": 25,
+          "cap": "aa_airtel",
+          "merchants": [
+            "airtel"
+          ],
+          "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf"
+        },
+        {
+          "id": "aa_food",
+          "label": "on Swiggy, Zomato and BigBasket",
+          "percent": 10,
+          "cap": "aa_food",
+          "merchants": [
+            "swiggy",
+            "zomato",
+            "bigbasket"
+          ],
+          "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf"
+        },
+        {
+          "id": "aa_base",
+          "label": "everywhere else",
+          "percent": 1,
+          "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf"
+        }
+      ]
+    },
+    {
+      "id": "icici_coral",
+      "issuer": "ICICI",
+      "name": "ICICI Coral",
+      "network": "VISA",
+      "currency": "icici_rp",
+      "annualFee": 500,
+      "feeWaiverSpend": 150000,
+      "excludes": [
+        "fuel",
+        "government",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "coral"
+      ],
+      "verified": false,
+      "caps": [],
+      "rules": [
+        {
+          "id": "cor_utilities",
+          "label": "on utilities and insurance",
+          "units": 1,
+          "perRupees": 100,
+          "categories": [
+            "utilities",
+            "insurance"
+          ],
+          "source": "https://www.icicibank.com/personal-banking/cards/credit-card/coral-credit-card"
+        },
+        {
+          "id": "cor_base",
+          "label": "everywhere else",
+          "units": 2,
+          "perRupees": 100,
+          "source": "https://www.icicibank.com/personal-banking/cards/credit-card/coral-credit-card"
+        }
+      ]
+    },
+    {
+      "id": "kotak_cashback_plus",
+      "issuer": "Kotak",
+      "name": "Kotak Cashback+",
+      "network": "VISA",
+      "currency": "cashback",
+      "annualFee": 750,
+      "feeWaiverSpend": 200000,
+      "excludes": [
+        "government",
+        "insurance",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "kotak cashback",
+        "cashback plus"
+      ],
+      "verified": false,
+      "caps": [
+        {
+          "id": "kcp_accel",
+          "period": "STATEMENT_CYCLE",
+          "limit": 750
+        }
+      ],
+      "rules": [
+        {
+          "id": "kcp_food",
+          "label": "on online groceries, food delivery and entertainment",
+          "percent": 5,
+          "cap": "kcp_accel",
+          "merchants": [
+            "swiggy",
+            "zomato",
+            "bigbasket",
+            "blinkit",
+            "zepto",
+            "swiggy_instamart",
+            "bookmyshow",
+            "pvr"
+          ],
+          "categories": [
+            "food_delivery",
+            "movies"
+          ],
+          "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html"
+        },
+        {
+          "id": "kcp_fuel",
+          "label": "on fuel",
+          "percent": 3,
+          "cap": "kcp_accel",
+          "categories": [
+            "fuel"
+          ],
+          "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html"
+        },
+        {
+          "id": "kcp_base",
+          "label": "everywhere else",
+          "percent": 0.5,
+          "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html"
+        }
+      ]
+    },
+    {
+      "id": "kotak_811",
+      "issuer": "Kotak",
+      "name": "Kotak 811 #DreamDifferent",
+      "network": "VISA",
+      "currency": "kotak_rp",
+      "annualFee": 0,
+      "excludes": [
+        "fuel",
+        "government",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "kotak 811",
+        "811 card",
+        "dream different"
+      ],
+      "verified": false,
+      "caps": [],
+      "rules": [
+        {
+          "id": "k811_online",
+          "label": "on online spends",
+          "channels": [
+            "ONLINE"
+          ],
+          "units": 2,
+          "perRupees": 100,
+          "source": "https://www.kotak.com/en/personal-banking/cards/credit-cards/811-dream-different-credit-card.html"
+        },
+        {
+          "id": "k811_base",
+          "label": "in store",
+          "units": 1,
+          "perRupees": 100,
+          "source": "https://www.kotak.com/en/personal-banking/cards/credit-cards/811-dream-different-credit-card.html"
+        }
+      ]
+    },
+    {
+      "id": "kotak_pvr_platinum",
+      "issuer": "Kotak",
+      "name": "PVR Kotak Platinum",
+      "network": "VISA",
+      "currency": "cashback",
+      "annualFee": 999,
+      "excludes": [
+        "fuel",
+        "government",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "pvr kotak",
+        "pvr card"
+      ],
+      "verified": false,
+      "caps": [],
+      "rules": [
+        {
+          "id": "kpvr_pvr",
+          "label": "on PVR tickets",
+          "percent": 5,
+          "merchants": [
+            "pvr"
+          ],
+          "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card/features.html"
+        },
+        {
+          "id": "kpvr_base",
+          "label": "everywhere else",
+          "percent": 0,
+          "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card/features.html"
+        }
+      ]
+    },
+    {
+      "id": "idfc_first_millennia",
+      "issuer": "IDFC FIRST",
+      "name": "IDFC FIRST Millennia",
+      "network": "VISA",
+      "currency": "idfc_rp",
+      "annualFee": 0,
+      "excludes": [
+        "fuel",
+        "government",
+        "insurance",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "idfc millennia",
+        "first millennia"
+      ],
+      "verified": false,
+      "caps": [],
+      "rules": [
+        {
+          "id": "ifm_base",
+          "label": "everywhere (3X up to ₹20,000 a month; 10X above isn't counted yet)",
+          "units": 3,
+          "perRupees": 150,
+          "source": "https://www.idfcfirst.bank.in/credit-card/millennia"
+        }
+      ]
+    },
+    {
+      "id": "sc_smart",
+      "issuer": "Standard Chartered",
+      "name": "Standard Chartered Smart",
+      "network": "VISA",
+      "currency": "cashback",
+      "annualFee": 499,
+      "feeWaiverSpend": 120000,
+      "excludes": [
+        "fuel",
+        "government",
+        "insurance",
+        "rent",
+        "wallet_load"
+      ],
+      "aliases": [
+        "sc smart",
+        "standard chartered smart"
+      ],
+      "verified": false,
+      "caps": [
+        {
+          "id": "scs_online",
+          "period": "STATEMENT_CYCLE",
+          "limit": 1000
+        },
+        {
+          "id": "scs_base",
+          "period": "STATEMENT_CYCLE",
+          "limit": 500
+        }
+      ],
+      "rules": [
+        {
+          "id": "scs_online",
+          "label": "on online spends",
+          "channels": [
+            "ONLINE"
+          ],
+          "percent": 2,
+          "cap": "scs_online",
+          "source": "https://www.sc.com/in/credit-cards/smart-credit-card/"
+        },
+        {
+          "id": "scs_base",
+          "label": "in store",
+          "percent": 1,
+          "cap": "scs_base",
+          "source": "https://www.sc.com/in/credit-cards/smart-credit-card/"
         }
       ]
     }

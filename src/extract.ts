@@ -15,6 +15,19 @@ export interface RuleCheck {
   capLimit?: number;
   minTxn?: number;
   quote: string;
+  /** Second, independent read of the same rule (set by the orchestrator for "changed" checks). */
+  second?: RuleRead;
+}
+
+/** What one independent read found for a single rule, without being shown any numbers. */
+export interface RuleRead {
+  status: "found" | "not_found";
+  percent?: number;
+  units?: number;
+  perRupees?: number;
+  capLimit?: number;
+  minTxn?: number;
+  quote: string;
 }
 
 export interface CardCheck {
@@ -71,6 +84,8 @@ export interface Extractor {
   listMissedOffers?(catalog: Catalog, pageText: string, today: string, hint: OfferHint, found: ProposedOffer[]): Promise<ProposedOffer[]>;
   /** Verifier: adversarially re-checks each offer against the page. */
   verifyOffers?(catalog: Catalog, pageText: string, today: string, offers: ProposedOffer[]): Promise<OfferVerdict[]>;
+  /** Confirmer: reads ONE rule from the page from scratch, shown only its label and scope, never any numbers. */
+  readRule?(card: Card, rule: Rule, pageText: string): Promise<RuleRead>;
   /** Link scout: picks which offer-detail pages are worth opening. */
   pickOfferLinks?(catalog: Catalog, links: { href: string; text: string }[], hint: OfferHint, max: number): Promise<string[]>;
 }
@@ -230,6 +245,30 @@ abstract class LlmExtractor implements Extractor {
       },
     }, prompt);
     return (out.verdicts ?? []).map(toVerdict);
+  }
+
+  /** Confirmer worker: an independent read of one rule, blind to both our numbers and the first read's. */
+  async readRule(card: Card, rule: Rule, pageText: string): Promise<RuleRead> {
+    const scope = [rule.merchants?.length ? `at ${rule.merchants.join(", ")}` : "", rule.categories?.length ? `on ${rule.categories.join(", ")}` : "", rule.channels?.length ? `for ${rule.channels.join(", ")} payments` : ""]
+      .filter(Boolean).join(" ") || "on all other spends (the base rate)";
+    const cap = rule.cap ? card.caps?.find((c) => c.id === rule.cap) : undefined;
+    const prompt = [
+      `Read this ${card.issuer} page for the ${card.name} credit card and report exactly what it states for ONE benefit: "${rule.label}", ${scope}.`,
+      `Give the reward rate either as a percent, or as units (points/coins) per perRupees spent, exactly as the page puts it. Don't convert points to percent.`,
+      cap ? `Also give the cap on this benefit (in the same units, per ${cap.period.toLowerCase().replace("_", " ")}) if the page states one.` : `Give a cap only if the page states one.`,
+      `Give a minimum transaction only if the page states one. "quote" must be copied character-for-character from the page and contain every number you report.`,
+      `If the page doesn't state this benefit, answer status "not_found".`,
+      ``, `PAGE TEXT:`, pageText.slice(0, MAX_PAGE_CHARS),
+    ].join("\n");
+    return this.tool<RuleRead>("report_rule", "Report what the page states for this benefit", {
+      type: "object", required: ["status", "quote"],
+      properties: {
+        status: { type: "string", enum: ["found", "not_found"] },
+        percent: { type: "number" }, units: { type: "number" }, perRupees: { type: "number" },
+        capLimit: { type: "number" }, minTxn: { type: "number" },
+        quote: { type: "string" },
+      },
+    }, prompt);
   }
 
   /** Link scout worker. */
