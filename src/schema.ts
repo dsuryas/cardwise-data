@@ -20,6 +20,7 @@ export const Rule = z
     cap: id.optional(),
     minTxn: z.number().min(0).optional(),
     stackable: z.boolean().optional(),
+    paymentModes: z.array(z.enum(["FULL", "EMI"])).optional(),
     validFrom: isoDate.optional(),
     validTo: isoDate.optional(),
     source: z.string().url().optional(),
@@ -150,8 +151,21 @@ export function validateCatalog(raw: unknown): { catalog?: Catalog; problems: st
     if (o.validTo < o.validFrom) problems.push(`offer ${o.id}: ends before it starts`);
     for (const m of o.merchants) if (!merchants.has(m)) problems.push(`offer ${o.id}: unknown merchant ${m}`);
     for (const k of o.cards ?? []) if (!cards.has(k)) problems.push(`offer ${o.id}: unknown card ${k}`);
+    for (const k of o.excludeCards ?? []) if (!cards.has(k)) problems.push(`offer ${o.id}: unknown excluded card ${k}`);
     if (!o.cards?.length && !o.issuers?.length) problems.push(`offer ${o.id}: needs cards or issuers`);
     if (o.percent === undefined && o.flat === undefined) problems.push(`offer ${o.id}: needs percent or flat`);
+    if (o.flat !== undefined && o.minTxn !== undefined && o.flat > o.minTxn) {
+      problems.push(`offer ${o.id}: flat ₹${o.flat} exceeds minTxn ₹${o.minTxn}`);
+    }
+    if (o.flat !== undefined && o.flat > 500 && o.minTxn === undefined) {
+      problems.push(`offer ${o.id}: large flat ₹${o.flat} without minTxn`);
+    }
+    if (!o.cards?.length && o.issuers?.length && o.excludeCards?.length) {
+      const issuerCards = c.cards.filter((card) => o.issuers!.includes(card.issuer) && (!o.networks?.length || o.networks.includes(card.network)));
+      if (issuerCards.length > 0 && issuerCards.every((card) => o.excludeCards!.includes(card.id))) {
+        problems.push(`offer ${o.id}: excludes every eligible card for ${o.issuers.join(", ")}`);
+      }
+    }
   }
   return { catalog: c, problems };
 }

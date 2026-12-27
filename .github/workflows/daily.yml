@@ -60,8 +60,11 @@ jobs:
         if: steps.s.outputs.risky != '0'
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: data-update-${{ steps.s.outputs.version }}
-          title: "Review: card terms changed (${{ steps.s.outputs.version }})"
+          # One standing review branch: each run updates the same open pull request
+          # (latest proposal wins) instead of opening a new one every day.
+          branch: data-review
+          delete-branch: true
+          title: "Review: card terms changed (latest ${{ steps.s.outputs.version }})"
           body-path: out/report.md
           add-paths: catalog/catalog.json
           commit-message: "Data update ${{ steps.s.outputs.version }}"

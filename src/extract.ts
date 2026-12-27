@@ -46,6 +46,20 @@ export interface ProposedOffer {
 export interface OfferHint { issuer?: string; merchantId?: string }
 export interface OfferVerdict { index: number; ok: boolean; reason: string }
 
+/** The auditor's per-field answers; [toVerdict] turns them into a pass/fail. */
+export interface FieldVerdict {
+  index: number;
+  credit: Check; merchant: Check; amounts: Check; date: Check; cards: Check;
+  reason: string;
+}
+type Check = "ok" | "wrong" | "not_given";
+
+export function toVerdict(v: FieldVerdict): OfferVerdict {
+  const fields = { credit: v.credit, merchant: v.merchant, amounts: v.amounts, date: v.date, cards: v.cards };
+  const wrong = Object.entries(fields).filter(([, c]) => c === "wrong").map(([k]) => k);
+  return { index: v.index, ok: wrong.length === 0, reason: wrong.length ? `${wrong.join(", ")} wrong: ${v.reason}`.slice(0, 200) : "all fields match the page" };
+}
+
 /**
  * Workers the orchestrator (run.ts) dispatches. Only checkCard and listOffers are required;
  * the rest strengthen recall and precision when the provider supports them.
@@ -149,6 +163,7 @@ abstract class LlmExtractor implements Extractor {
       `Use ONLY these merchant ids (skip offers for other merchants): ${catalog.merchants.map((m) => `${m.id}=${m.name}`).join(", ")}.`,
       `Use ONLY these issuer names: ${issuers.join(", ")}. If an offer is limited to specific cards, use these card ids: ${catalog.cards.map((c) => `${c.id}=${c.name}`).join(", ")}.`,
       `Only credit-card offers (skip offers that are debit-card or net-banking only).`,
+      `Only general store-wide or checkout offers. SKIP offers limited to a single product/SKU/device (e.g. "on iPhone 17 Pro", "on Samsung Galaxy", "on MacBook") and SKIP e-voucher / gift-card / GyFTR voucher purchase offers.`,
       `If the page names cards the offer does NOT apply to (e.g. "not valid on Amazon Pay ICICI Bank Credit Card", "except co-branded cards"), list those card ids in excludeCardIds. If it applies only to named cards, use cardIds instead of issuer.`,
       `If an offer is EMI-only, set paymentModes to ["EMI"]; if full payment only, ["FULL"]. maxBenefit is the maximum discount/cashback; minTxn the minimum transaction value.`,
       `Today is ${today}. Dates as YYYY-MM-DD. If the page says "N days left", validTo = today + N days. If it gives no end date at all, skip the offer.`,
@@ -184,21 +199,37 @@ abstract class LlmExtractor implements Extractor {
   /** Verifier worker. */
   async verifyOffers(catalog: Catalog, pageText: string, today: string, offers: ProposedOffer[]): Promise<OfferVerdict[]> {
     if (!offers.length) return [];
+    // One verdict per field, decided before any prose. A single ok/reason pair let small models talk
+    // themselves into "rejected" while their own reason said the offer matched. The final ok is worked
+    // out here: an offer fails only on a field the auditor marks "wrong".
     const prompt = [
-      `You are an auditor. Each offer below was extracted from the page by someone else and may be wrong.`,
-      `For each, check against the page: is it really a credit-card offer; is the merchant right; are the percent / flat amount / maximum benefit / minimum transaction exactly as the page states;`,
-      `is the end date right (today is ${today}; "N days left" means today + N); if issuer or card ids are given, does the page support them.`,
-      `ok=true only if every given field is supported by the page. Give a short reason either way.`,
+      `You are an auditor. Each offer below was extracted from the page by someone else and may be wrong. Check each field against the page:`,
+      `- credit: is it an offer for credit cards (not only debit cards, not a card application/fee waiver promo) and general checkout (NOT locked to a single product/phone SKU and NOT an e-voucher/gift-card purchase)?`,
+      `- merchant: is the merchant right?`,
+      `- amounts: are percent / flat / maxBenefit / minTxn exactly as the page states?`,
+      `- date: is validTo right? Today is ${today}; "N days left" means today + N.`,
+      `- cards: do the page's card names match the cardIds / excludeCardIds? Banks write names their own way: "INFINIA" is hdfc_infinia, "TATA NEU INFINITY" is tata_neu_infinity_hdfc, "OTHER CREDIT CARDS" means cards of that bank not listed elsewhere on the page. A page listing different rates for different cards is fine as long as THIS offer's cards and rate sit on the same row.`,
+      `Answer "ok", "wrong" or "not_given" (field empty in the offer) for each. Decide each field once; do not revise. "reason" is one short sentence, only for a field marked wrong.`,
       ``, `OFFERS:`,
       offers.map((o, i) => `${i}. ${JSON.stringify({ title: o.title, merchantId: o.merchantId, issuer: o.issuer, cardIds: o.cardIds, excludeCardIds: o.excludeCardIds, percent: o.percent, flat: o.flat, maxBenefit: o.maxBenefit, minTxn: o.minTxn, validFrom: o.validFrom, validTo: o.validTo, paymentModes: o.paymentModes, days: o.days })}`).join("\n"),
-      ``, `Merchant ids: ${catalog.merchants.map((m) => `${m.id}=${m.name}`).join(", ")}`,
+      ``, `Card ids: ${catalog.cards.map((c) => `${c.id}=${c.name} (${c.issuer})`).join(", ")}`,
+      `Merchant ids: ${catalog.merchants.map((m) => `${m.id}=${m.name}`).join(", ")}`,
       ``, `PAGE TEXT:`, pageText.slice(0, MAX_PAGE_CHARS),
     ].join("\n");
-    const out = await this.tool<{ verdicts: OfferVerdict[] }>("report_verdicts", "Report a verdict for every offer", {
+    const check = { type: "string", enum: ["ok", "wrong", "not_given"] };
+    const out = await this.tool<{ verdicts: FieldVerdict[] }>("report_verdicts", "Report a verdict for every offer", {
       type: "object", required: ["verdicts"],
-      properties: { verdicts: { type: "array", items: { type: "object", required: ["index", "ok", "reason"], properties: { index: { type: "integer" }, ok: { type: "boolean" }, reason: { type: "string" } } } } },
+      properties: {
+        verdicts: {
+          type: "array",
+          items: {
+            type: "object", required: ["index", "credit", "merchant", "amounts", "date", "cards", "reason"],
+            properties: { index: { type: "integer" }, credit: check, merchant: check, amounts: check, date: check, cards: check, reason: { type: "string" } },
+          },
+        },
+      },
     }, prompt);
-    return out.verdicts ?? [];
+    return (out.verdicts ?? []).map(toVerdict);
   }
 
   /** Link scout worker. */
@@ -462,6 +493,18 @@ export function needsTerms(o: ProposedOffer): boolean {
   return (o.percent !== undefined && o.maxBenefit === undefined && /up\s*to/i.test(text)) || !o.dateQuote;
 }
 
+/** Offers that cannot be modelled at merchant level: single-SKU device promos and e-voucher/gift-card purchases. */
+export function offerScopeViolation(title: string, quote?: string): string | null {
+  const text = `${title} ${quote ?? ""}`;
+  if (/\b(e-?\s*vouchers?|gift\s*(?:card|voucher)s?|gyftr|smartbuy\s+voucher)\b/i.test(text)) {
+    return "e-voucher / gift-card offer (does not apply to regular merchant checkout)";
+  }
+  if (/\b(iphone\s*\d+|ipad\b|macbook|apple\s+watch|airpods|samsung\s+galaxy|oneplus\s*\d+|pixel\s*\d+|xiaomi\s*\d+|redmi\b|playstation|xbox|nintendo)\b/i.test(text)) {
+    return "single-product/device offer (cannot be applied merchant-wide)";
+  }
+  return null;
+}
+
 export function acceptOffer(pageText: string, o: ProposedOffer, today: string): { ok: boolean; why?: string } {
   if (!pageContainsQuote(pageText, o.quote)) return { ok: false, why: "quote not found on page" };
   if (!numbersBackedByQuote(o.quote, [o.percent, o.flat, o.maxBenefit, o.minTxn])) return { ok: false, why: "numbers not present in the quote" };
@@ -471,6 +514,14 @@ export function acceptOffer(pageText: string, o: ProposedOffer, today: string): 
   if (o.percent === undefined && o.flat === undefined) return { ok: false, why: "no benefit amount" };
   if ((o.percent ?? 0) > 50 || (o.flat ?? 0) > 50_000) return { ok: false, why: "implausible benefit" };
   if (!o.issuer && !o.cardIds?.length) return { ok: false, why: "no issuer or card" };
+  const scopeBad = offerScopeViolation(o.title, o.quote);
+  if (scopeBad) return { ok: false, why: scopeBad };
+  if (o.flat !== undefined && o.minTxn !== undefined && o.flat > o.minTxn) {
+    return { ok: false, why: `flat discount ₹${o.flat} exceeds minimum spend ₹${o.minTxn}` };
+  }
+  if (o.flat !== undefined && o.flat > 500 && o.minTxn === undefined) {
+    return { ok: false, why: `large flat discount (₹${o.flat}) with no minimum spend stated` };
+  }
   const text = `${o.title} ${o.quote}`;
   // "Up to 15%" is a ceiling, not a rate: without the cap we'd be promising the maximum on every purchase.
   if (o.percent !== undefined && o.maxBenefit === undefined && /up\s*to\s*\d+(?:\.\d+)?\s*%/i.test(text)) return { ok: false, why: "\"up to\" percentage with no cap stated (needs the offer's terms page)" };

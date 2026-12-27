@@ -1,5 +1,5 @@
 // npm run sign → writes public/catalog.json + public/catalog.json.sig (CATALOG_SIGNING_KEY env, base64 PKCS#8).
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { publicKeyFromPrivate, signBytes, verifyBytes } from "./sign.ts";
 import { validateCatalog } from "./schema.ts";
 
@@ -15,5 +15,6 @@ mkdirSync("public", { recursive: true });
 copyFileSync("catalog/catalog.json", "public/catalog.json");
 writeFileSync("public/catalog.json.sig", sig + "\n");
 writeFileSync("public/.nojekyll", "");
-writeFileSync("public/index.html", `<!doctype html><meta charset="utf-8"><title>CardWise data</title><p>CardWise catalog ${catalog!.version}. Public key: <code>${pub}</code></p>\n`);
+if (existsSync("static/privacy.html")) copyFileSync("static/privacy.html", "public/privacy.html");
+writeFileSync("public/index.html", `<!doctype html><meta charset="utf-8"><title>Shoebill (CardWise) data</title><p>Catalog ${catalog!.version}. Public key: <code>${pub}</code> · <a href="privacy.html">Privacy Policy</a></p>\n`);
 console.log(`signed ${catalog!.version} with key ${pub}`);

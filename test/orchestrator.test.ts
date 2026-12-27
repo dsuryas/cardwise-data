@@ -190,4 +190,39 @@ describe("more sources", () => {
       quote: "Get 12% discount up to Rs 1,500 on ixigo flights", dateQuote: "Valid till 31st Dec 2026" }], page, "https://bank.example/ixigo", TODAY);
     expect(c.offers.find((o) => o.merchants[0] === "ixigo" && o.percent === 12)?.excludeCards).toEqual(["amazon_pay_icici"]);
   });
+
+  it("rejects single-product, e-voucher, unconstrained high-flat, and dead offers", async () => {
+    const { acceptOffer } = await import("../src/extract.ts");
+    const { cleanOffers } = await import("../src/apply.ts");
+    const { validateCatalog } = await import("../src/schema.ts");
+
+    const iphonePage = "Get Flat Rs 4,000 discount on Apple iPhone 17 Pro with HDFC Credit Cards. Valid till 31 Dec 2026.";
+    expect(acceptOffer(iphonePage, {
+      title: "Flat ₹4,000 off on iPhone 17 Pro", merchantId: "croma", issuer: "HDFC", flat: 4000,
+      validFrom: TODAY, validTo: "2026-12-31", quote: "Get Flat Rs 4,000 discount on Apple iPhone 17 Pro with HDFC Credit Cards",
+    }, TODAY).ok).toBe(false);
+
+    const voucherPage = "Get 5% Cashback on e-voucher purchase on Blinkit. Valid till 31 Dec 2026.";
+    expect(acceptOffer(voucherPage, {
+      title: "5% Cashback on e-voucher purchase", merchantId: "blinkit", issuer: "HDFC", percent: 5,
+      validFrom: TODAY, validTo: "2026-12-31", quote: "Get 5% Cashback on e-voucher purchase on Blinkit",
+    }, TODAY).ok).toBe(false);
+
+    const highFlatPage = "Get Flat Rs 2,000 off at Croma. Valid till 31 Dec 2026.";
+    expect(acceptOffer(highFlatPage, {
+      title: "Flat Rs 2,000 off at Croma", merchantId: "croma", issuer: "HDFC", flat: 2000,
+      validFrom: TODAY, validTo: "2026-12-31", quote: "Get Flat Rs 2,000 off at Croma",
+    }, TODAY).ok).toBe(false);
+
+    const c = load();
+    const hdfcIds = c.cards.filter((x) => x.issuer === "HDFC").map((x) => x.id);
+    c.offers = [
+      { id: "iphone_o", title: "Flat ₹4,000 off on iPhone 17 Pro", merchants: ["croma"], issuers: ["HDFC"], flat: 4000, validFrom: TODAY, validTo: "2026-12-31" },
+      { id: "evoucher_o", title: "5% Cashback on e-voucher purchase", merchants: ["blinkit"], issuers: ["HDFC"], percent: 5, validFrom: TODAY, validTo: "2026-12-31" },
+      { id: "dead_o", title: "10% off on EaseMyTrip", merchants: ["easemytrip"], issuers: ["HDFC"], excludeCards: hdfcIds, percent: 10, maxBenefit: 500, validFrom: TODAY, validTo: "2026-12-31" },
+    ] as never;
+    expect(validateCatalog(c).problems.length).toBeGreaterThan(0);
+    cleanOffers(c, TODAY, false);
+    expect(c.offers).toEqual([]);
+  });
 });

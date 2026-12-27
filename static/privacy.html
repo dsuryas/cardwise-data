@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shoebill (CardWise) — Privacy Policy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #121412; background: #F3F1EC; }
+    h1, h2 { color: #0F3D2E; }
+    code { background: #E8E4D8; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Shoebill Privacy Policy</h1>
+  <p><strong>Effective date:</strong> December 8, 2026</p>
+
+  <h2>1. What stays on your device</h2>
+  <p>Shoebill is an offline-first credit card reward calculator. All personal data you enter — the names of cards you hold, your purchase questions, logged purchases, watched purchase plans, statement cycle days, custom point valuations, and preferences — is stored exclusively on your phone inside a SQLCipher AES-256 encrypted database whose key is protected by Android Keystore.</p>
+  <p><strong>No card numbers or bank logins:</strong> Shoebill never asks for or stores card numbers (PAN), CVVs, expiry dates, OTPs, SMS messages, contacts, location, or bank credentials. Text resembling a card number is immediately wiped upon entry.</p>
+  <p>Android cloud backups and device-to-device data transfers are disabled (<code>allowBackup=false</code>).</p>
+
+  <h2>2. What goes online</h2>
+  <ul>
+    <li><strong>Daily public card catalog:</strong> Once per day (or when you tap "Check now"), Shoebill downloads a single public, Ed25519-signed JSON catalog of Indian credit card rules and bank offers over HTTPS. Every user downloads the exact same file. No account, device ID, card list, or query is sent by Shoebill. Standard HTTPS server/CDN logs (such as IP address) may be processed transiently by the hosting provider to deliver the file.</li>
+    <li><strong>Optional on-device AI (Gemini Nano):</strong> On supported Android phones, you may enable on-device query parsing via Google ML Kit / Android AICore. Your questions are processed on-device, while the one-time model download and standard Android/ML Kit service diagnostics are managed by Google Play Services under Google's Privacy Policy.</li>
+    <li><strong>Reporting a rule error:</strong> Tapping "Wrong number?" opens a pre-filled web link in your browser containing only the card ID, rule IDs, and catalog version (never your amount or wallet). Nothing is sent unless you choose to submit it.</li>
+  </ul>
+
+  <h2>3. Data retention and deletion</h2>
+  <p>Questions and logged purchases older than 12 months are automatically pruned. You can permanently erase all local data, downloaded catalog files, notifications, and the Android Keystore encryption key at any time via <strong>Settings → Erase everything on this phone</strong>, or by uninstalling the app.</p>
+
+  <h2>4. Financial disclaimer</h2>
+  <p>Shoebill provides informational estimates based on publicly available issuer pages. It is not financial, credit, or tax advice, and is not affiliated with any bank or payment network. Always verify current rates and offer terms with your card issuer before transacting.</p>
+
+  <h2>5. Contact</h2>
+  <p>For privacy questions or data corrections, open an issue on the public catalog repository or contact the developer via the support email listed on the Google Play Store listing.</p>
+</body>
+</html>

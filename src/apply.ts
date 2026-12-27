@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import { pageContainsQuote } from "./fetch.ts";
 import type { Catalog, Offer } from "./schema.ts";
-import { acceptCheck, acceptOffer, checkOfferDate, type CardCheck, type ProposedOffer } from "./extract.ts";
+import { acceptCheck, acceptOffer, checkOfferDate, offerScopeViolation, type CardCheck, type ProposedOffer } from "./extract.ts";
 
 export type Level = "SAFE" | "RISKY" | "INFO";
 export interface Change {
@@ -121,6 +121,13 @@ export function mergeOffers(c: Catalog, proposed: ProposedOffer[], pageText: str
       quote: p.quote,
       checkedOn: today,
     };
+    if (!offer.cards?.length && offer.issuers?.length && offer.excludeCards?.length) {
+      const issuerCards = c.cards.filter((card) => offer.issuers!.includes(card.issuer));
+      if (issuerCards.length > 0 && issuerCards.every((card) => offer.excludeCards!.includes(card.id))) {
+        changes.push({ level: "INFO", what: `offer "${offer.title}" rejected (excludes every card for ${offer.issuers.join(", ")})`, source: sourceUrl });
+        continue;
+      }
+    }
     // Same deal under a different title (the extractor and recall pass word things differently) is one offer.
     // A version that knows the cap also replaces one that didn't (e.g. a listing page vs the offer's own terms page).
     const sameDeal = (x: Offer) => sameDealKey(x) === sameDealKey(offer) &&
@@ -188,6 +195,26 @@ export function cleanOffers(c: Catalog, today: string, dropSamples: boolean): Ch
     if (o.percent !== undefined && o.maxBenefit === undefined && /up\s*to\s*\d+(?:\.\d+)?\s*%/i.test(`${o.title} ${o.quote ?? ""}`)) {
       changes.push({ level: "SAFE", what: `removed "up to" offer with no cap: ${o.title}` });
       return false;
+    }
+    const scopeBad = offerScopeViolation(o.title, o.quote);
+    if (scopeBad) {
+      changes.push({ level: "SAFE", what: `removed unsafe offer (${scopeBad}): ${o.title}` });
+      return false;
+    }
+    if (o.flat !== undefined && o.flat > 500 && o.minTxn === undefined) {
+      changes.push({ level: "SAFE", what: `removed large flat offer with no minimum spend: ${o.title}` });
+      return false;
+    }
+    if (o.flat !== undefined && o.minTxn !== undefined && o.flat > o.minTxn) {
+      changes.push({ level: "SAFE", what: `removed offer whose flat discount exceeds minimum spend: ${o.title}` });
+      return false;
+    }
+    if (!o.cards?.length && o.issuers?.length && o.excludeCards?.length) {
+      const issuerCards = c.cards.filter((card) => o.issuers!.includes(card.issuer) && (!o.networks?.length || o.networks.includes(card.network)));
+      if (issuerCards.length > 0 && issuerCards.every((card) => o.excludeCards!.includes(card.id))) {
+        changes.push({ level: "SAFE", what: `removed dead offer excluding all eligible cards: ${o.title}` });
+        return false;
+      }
     }
     if (dropSamples && o.title.startsWith("Sample:")) {
       changes.push({ level: "SAFE", what: `sample offer removed: ${o.title}` });

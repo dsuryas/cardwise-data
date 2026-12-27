@@ -154,6 +154,80 @@
       ]
     },
     {
+      "id": "federal_scapia",
+      "kind": "card",
+      "cardId": "federal_scapia",
+      "url": "https://www.scapia.cards/"
+    },
+    {
+      "id": "indusind_eazydiner_platinum",
+      "kind": "card",
+      "cardId": "indusind_eazydiner_platinum",
+      "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-indusind-bank-platinum-credit-card.html"
+    },
+    {
+      "id": "kotak_league_platinum",
+      "kind": "card",
+      "cardId": "kotak_league_platinum",
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-credit-card.html"
+    },
+    {
+      "id": "au_ixigo",
+      "kind": "card",
+      "cardId": "au_ixigo",
+      "url": "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card"
+    },
+    {
+      "id": "idfc_millennia",
+      "kind": "card",
+      "cardId": "idfc_millennia",
+      "url": "https://www.idfcfirst.bank.in/credit-card/millennia-credit-card"
+    },
+    {
+      "id": "axis_atlas",
+      "kind": "card",
+      "cardId": "axis_atlas",
+      "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+      "render": true
+    },
+    {
+      "id": "axis_airtel",
+      "kind": "card",
+      "cardId": "axis_airtel",
+      "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+      "render": true
+    },
+    {
+      "id": "sbi_simplysave",
+      "kind": "card",
+      "cardId": "sbi_simplysave",
+      "url": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplysave-sbi-card.page"
+    },
+    {
+      "id": "icici_coral_rupay",
+      "kind": "card",
+      "cardId": "icici_coral_rupay",
+      "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-rupay-credit-card"
+    },
+    {
+      "id": "hdfc_moneyback_plus",
+      "kind": "card",
+      "cardId": "hdfc_moneyback_plus",
+      "url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card"
+    },
+    {
+      "id": "tata_neu_plus_hdfc",
+      "kind": "card",
+      "cardId": "tata_neu_plus_hdfc",
+      "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+    },
+    {
+      "id": "swiggy_hdfc",
+      "kind": "card",
+      "cardId": "swiggy_hdfc",
+      "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card"
+    },
+    {
       "id": "offers_icici",
       "kind": "offers",
       "issuer": "ICICI",

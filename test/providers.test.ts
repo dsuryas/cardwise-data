@@ -94,3 +94,13 @@ test("provider choice: Gemini first, then Grok", () => {
   vi.stubEnv("GEMINI_API_KEY", "");
   expect(extractorFromEnv()).toBeInstanceOf(GrokExtractor);
 });
+
+test("offer auditor fails only on a field marked wrong, whatever the prose says", async () => {
+  {
+    const { toVerdict } = await import("../src/extract.js");
+    expect(toVerdict({ index: 0, credit: "ok", merchant: "ok", amounts: "ok", date: "not_given", cards: "ok", reason: "wait, cards look off? no, they match" }).ok).toBe(true);
+    const bad = toVerdict({ index: 1, credit: "ok", merchant: "ok", amounts: "wrong", date: "ok", cards: "ok", reason: "page says 5X, offer says 3X" });
+    expect(bad.ok).toBe(false);
+    expect(bad.reason).toContain("amounts wrong");
+  }
+});
