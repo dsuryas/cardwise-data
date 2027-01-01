@@ -1,5 +1,5 @@
 {
-  "version": "2027.01.01-1",
+  "version": "2027.01.01-2",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -883,8 +883,8 @@
             "bookmyshow",
             "bigbasket"
           ],
-          "percent": 2,
-          "source": "https://help.icicibank.com/amazon-pay/"
+          "percent": 1,
+          "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card"
         },
         {
           "id": "apicici_base",
@@ -1989,7 +1989,7 @@
         {
           "id": "aa_food",
           "period": "STATEMENT_CYCLE",
-          "limit": 500
+          "limit": 200
         }
       ],
       "rules": [
@@ -2013,7 +2013,8 @@
             "zomato",
             "bigbasket"
           ],
-          "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf"
+          "source": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+          "minTxn": 499
         },
         {
           "id": "aa_base",
