@@ -1,5 +1,5 @@
 {
-  "version": "2027.01.01-1",
+  "version": "2027.01.02-1",
   "note": "Cards with verified=true were checked against the issuer's own pages on checkedOn; others are SAMPLE data. All offers are SAMPLE (illustrative) until the daily pipeline lands.",
   "currencies": [
     {
@@ -894,8 +894,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2026-12-31",
-      "termsChangedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "sbi_cashback",
@@ -944,7 +943,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "hdfc_millennia",
@@ -965,7 +964,7 @@
         "millennia"
       ],
       "verified": true,
-      "checkedOn": "2027-01-01",
+      "checkedOn": "2027-01-02",
       "caps": [
         {
           "id": "mil_partner",
@@ -1077,7 +1076,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "tata_neu_infinity_hdfc",
@@ -1139,7 +1138,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01",
+      "checkedOn": "2027-01-02",
       "family": "tata_neu",
       "tier": 2
     },
@@ -1193,7 +1192,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "axis_ace",
@@ -1241,7 +1240,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "hsbc_live_plus",
@@ -1291,7 +1290,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "sbi_simplyclick",
@@ -1357,7 +1356,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "hdfc_regalia_gold",
@@ -1407,7 +1406,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "hdfc_infinia",
@@ -1436,7 +1435,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "amex_mrcc",
@@ -1465,7 +1464,7 @@
         }
       ],
       "verified": true,
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "hdfc_millennia_diners",
@@ -1488,7 +1487,7 @@
         "millennia diners"
       ],
       "verified": true,
-      "checkedOn": "2027-01-01",
+      "checkedOn": "2027-01-02",
       "caps": [
         {
           "id": "mil_partner_d",
@@ -1551,7 +1550,7 @@
         "ornge"
       ],
       "verified": true,
-      "checkedOn": "2027-01-01",
+      "checkedOn": "2027-01-02",
       "caps": [
         {
           "id": "orn_swiggy",
@@ -1657,7 +1656,7 @@
         "mega saver"
       ],
       "verified": true,
-      "checkedOn": "2027-01-01",
+      "checkedOn": "2027-01-02",
       "caps": [
         {
           "id": "upi_3",
@@ -1766,7 +1765,7 @@
         "platinum chip"
       ],
       "verified": true,
-      "checkedOn": "2027-01-01",
+      "checkedOn": "2027-01-02",
       "rules": [
         {
           "id": "plat_util",
@@ -1807,7 +1806,7 @@
         "sapphiro"
       ],
       "verified": true,
-      "checkedOn": "2027-01-01",
+      "checkedOn": "2027-01-02",
       "rules": [
         {
           "id": "sap_intl",
@@ -1893,7 +1892,7 @@
           "source": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card"
         }
       ],
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "hdfc_tata_neu_plus",
@@ -1957,7 +1956,7 @@
           "source": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
         }
       ],
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "axis_airtel",
@@ -2022,8 +2021,7 @@
           "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf"
         }
       ],
-      "checkedOn": "2026-12-31",
-      "termsChangedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "icici_coral",
@@ -2064,7 +2062,7 @@
           "source": "https://www.icicibank.com/personal-banking/cards/credit-card/coral-credit-card"
         }
       ],
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "kotak_cashback_plus",
@@ -2131,7 +2129,7 @@
           "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html"
         }
       ],
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "kotak_811",
@@ -2209,7 +2207,7 @@
           "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card/features.html"
         }
       ],
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "idfc_first_millennia",
@@ -2240,7 +2238,7 @@
           "source": "https://www.idfcfirst.bank.in/credit-card/millennia"
         }
       ],
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "sc_smart",
@@ -2293,7 +2291,7 @@
           "source": "https://www.sc.com/in/credit-cards/smart-credit-card/"
         }
       ],
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     }
   ],
   "offers": [
@@ -2371,11 +2369,11 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 6,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-06-30",
       "source": "https://www.hdfc.bank.in/ps/offers/myntra",
       "quote": "6% Cashback on Myntra purchase",
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "makemytrip_hdfc_a394e4fb",
@@ -2460,11 +2458,11 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 5,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/amazon",
       "quote": "Flat 5% Instant Discount",
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "myntra_hdfc_29f42817",
@@ -2540,11 +2538,11 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 5,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/flipkart",
-      "quote": "Flat 5% Instant Discount",
-      "checkedOn": "2027-01-01"
+      "quote": "Flat 5% Instant Discount TATA NEU INFINITY",
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "tata_cliq_hdfc_0bbe1e19",
@@ -2572,11 +2570,11 @@
         "tata_neu_infinity_hdfc"
       ],
       "percent": 8.5,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/tata-cliq",
       "quote": "Flat 8.5% Instant Discount",
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "cleartrip_hdfc_f584fe28",
@@ -2700,11 +2698,11 @@
         "hdfc_tata_neu_plus"
       ],
       "percent": 5,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/amazon",
       "quote": "Flat 5% Instant Discount",
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "flipkart_card_3b2a9168",
@@ -2716,11 +2714,11 @@
         "hdfc_tata_neu_plus"
       ],
       "percent": 5,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/flipkart",
-      "quote": "Flat 5% Instant Discount",
-      "checkedOn": "2027-01-01"
+      "quote": "Flat 5% Instant Discount TATA NEU PLUS",
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "myntra_hdfc_abe292ea",
@@ -2732,11 +2730,11 @@
         "hdfc_tata_neu_plus"
       ],
       "percent": 4,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-06-30",
       "source": "https://www.hdfc.bank.in/ps/offers/myntra",
       "quote": "4% Cashback on Myntra purchase",
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "tata_cliq_hdfc_d2e64b8c",
@@ -2748,11 +2746,11 @@
         "hdfc_tata_neu_plus"
       ],
       "percent": 8.5,
-      "validFrom": "2027-01-01",
+      "validFrom": "2027-01-02",
       "validTo": "2027-01-31",
       "source": "https://www.hdfc.bank.in/ps/offers/tata-cliq",
       "quote": "Flat 8.5% Instant Discount",
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     {
       "id": "cleartrip_hdfc_c5d225d8",
